@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-body: 'Crimson Pro', Georgia, serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-body);
+    background-color: #160d09;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Tactile brushed brass button bevel */
+.brass-button {
+  background: linear-gradient(180deg, #ebd074 0%, #c8a252 48%, #957021 100%);
+  color: #181005;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 212, 0.8),
+    inset 0 -2px 0 rgba(70, 44, 8, 0.6),
+    0 4px 10px rgba(0, 0, 0, 0.55);
+  border: 1.5px solid #725216;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease, box-shadow 140ms ease;
+}
+
+.brass-button:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.9),
+    inset 0 -2px 0 rgba(70, 44, 8, 0.6),
+    0 6px 14px rgba(0, 0, 0, 0.6),
+    0 0 14px rgba(200, 162, 82, 0.35);
+}
+
+.brass-button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(52, 34, 6, 0.6),
+    0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.brass-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Beveled Antique-Brass Top HUD Ribbon on Velvet-Slate (#141920) */
+.editorial-hud {
+  background: linear-gradient(180deg, #1b222c 0%, #141920 100%);
+  border-bottom: 1.5px solid #c8a252;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 168, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 6px 20px rgba(0, 0, 0, 0.62);
+}
+
+/* Slide-in 320px Right-Hand Province Drawer */
+.province-drawer {
+  background: linear-gradient(180deg, #181e27 0%, #141920 100%);
+  border-left: 1.5px solid #c8a252;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 232, 168, 0.16),
+    -14px 0 36px rgba(0, 0, 0, 0.72);
+}
+
+/* Rich Dark-Mahogany Tabletop Backdrop (#24150E) */
+.mahogany-table {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(64, 38, 24, 0.32) 0%, rgba(36, 21, 14, 0.88) 62%, #180d08 100%),
+    #24150e;
+}
+
+/* Tucked Court Card Fan (rises smoothly when hovered) */
+.tucked-card-tray {
+  transform: translateY(108px);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tucked-card-tray:hover,
+.tucked-card-tray:focus-within,
+.tucked-card-tray.is-targeting {
+  transform: translateY(0px);
+}
+
+.court-card-fan-item {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    border-color 160ms ease;
+  will-change: transform;
+}
+
+.court-card-fan-item:hover {
+  transform: translateY(-24px) rotate(0deg) scale(1.07) !important;
+  z-index: 40 !important;
+}
+
+/* Risk-Style Medallion Token Lift */
+.medallion-token {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Tutorial Target Gold Ring */
+@keyframes tutorialGoldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px #f6d468, 0 0 14px rgba(246, 212, 104, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 0 4px #ffe896, 0 0 22px rgba(255, 232, 150, 0.95);
+  }
+}
+
+.tutorial-ring {
+  animation: tutorialGoldPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tucked-card-tray,
+  .court-card-fan-item,
+  .medallion-token,
+  .brass-button {
+    transition: none;
+  }
+  .tutorial-ring {
+    animation: none;
+  }
+}

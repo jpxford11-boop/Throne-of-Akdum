@@ -1,0 +1,6 @@
+{
+  "name": "Throne of Aksum: 18 Months",
+  "description": "A tactile digital tabletop strategy board set across the ancient Red Sea and Aksumite Empire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
